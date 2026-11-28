@@ -3,7 +3,11 @@
 -- - O nome completo do cliente em maiúsculas.
 -- - O email do cliente em minúsculas.
 -- - Uma coluna "Localização" formatada como "Cidade (UF)". Ex: "São Paulo (SP)".
-
+SELECT 
+UPPER(nome) AS "Nome Completo",
+LOWER(email),
+concat(cidade, ' (', estado,')') AS "Localizaçao"
+FROM clientes
 
 -- Desafio Final 2: Análise de Marcas
 -- Encontre todas as marcas únicas de produtos.

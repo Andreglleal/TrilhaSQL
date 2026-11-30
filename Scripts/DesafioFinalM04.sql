@@ -5,7 +5,7 @@
 -- - Uma coluna "Localização" formatada como "Cidade (UF)". Ex: "São Paulo (SP)".
 SELECT 
 UPPER(nome) AS "Nome Completo",
-LOWER(email),
+LOWER(email) AS "Email",
 concat(cidade, ' (', estado,')') AS "Localizaçao"
 FROM clientes
 
@@ -13,12 +13,21 @@ FROM clientes
 -- Encontre todas as marcas únicas de produtos.
 -- Exiba o nome da marca em maiúsculas e o número de caracteres do nome da marca.
 -- Ordene pelo nome da marca.
-
-
+SELECT 
+UPPER(marca) AS "Marca",
+length(marca) AS "Número de Caracteres"
+FROM produtos
+WHERE marca IS NOT NULL 
+GROUP BY marca 
+ORDER BY marca
 -- Desafio Final 3: Nomes Curtos de Produtos
 -- Liste todos os produtos cujos nomes (sem espaços no início ou fim) tenham 10 caracteres ou menos.
 -- Exiba o nome e o comprimento do nome.
-
+SELECT 
+    nome,
+    LENGTH(TRIM(nome)) AS "Comprimento do Nome"
+FROM produtos
+WHERE LENGTH(TRIM(nome)) <= 10
 
 -- Desafio Final 4: (Avançado) Gerador de Nome de Usuário
 -- Crie uma sugestão de nome de usuário para cada cliente.
@@ -27,3 +36,7 @@ FROM clientes
 -- - Concatenado com o comprimento total do nome completo.
 -- - Exemplo: Para "Ana Clara", o resultado seria "ana8".
 -- Dica: Você precisará combinar SUBSTRING, LOWER, LENGTH e CONCAT.
+SELECT 
+    nome,
+    LOWER(SUBSTRING(nome FROM 1 FOR 3)) || LENGTH(nome) AS "Sugestão de Usuário"
+FROM clientes;

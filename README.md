@@ -23,3 +23,10 @@ Módulo 5 - Funções de Data
 Objetivo do Módulo
 Dominar as funções de manipulação de datas em SQL, aprendendo a extrair partes de datas, calcular diferenças entre datas, adicionar intervalos de tempo e formatar datas para exibição.
 
+
+Módulo 6- Conversão de Dados - Material Didático
+Objetivo do Módulo
+Dominar a conversão de tipos de dados em SQL e o tratamento de valores nulos, habilidades essenciais para manipular e formatar dados corretamente.
+
+
+

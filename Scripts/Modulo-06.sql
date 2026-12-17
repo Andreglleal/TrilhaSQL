@@ -36,3 +36,53 @@ SELECT
     CAST(ROUND(preco) AS INTEGER) AS preco_arredondado -- Arredonda antes
 FROM produtos;
 -- Exemplo: 199.90 → preco_inteiro: 199 | preco_arredondado: 200
+
+-- Aula 30
+COALESCE(NULL, NULL, 'terceiro', 'quarto')
+-- Resultado: 'terceiro'
+
+COALESCE('primeiro', 'segundo', 'terceiro')
+-- Resultado: 'primeiro'
+
+COALESCE(NULL, NULL, NULL)
+-- Resultado: NULL (todos são nulos)
+
+SELECT
+    nome,
+    COALESCE(telefone, 'Sem contato') AS contato
+FROM clientes;
+
+-- Calcular valor total com frete (frete pode ser NULL)
+SELECT
+    pedido_id,
+    valor_total,
+    COALESCE(frete, 0) AS frete,
+    valor_total + COALESCE(frete, 0) AS valor_final
+FROM pedidos;
+
+-- Aula 30 - Desafio 1: Substituir comentários nulos por "Sem comentarios"
+-- Exiba o ID da avaliação, o ID do cliente e o comentário tratado
+SELECT avaliacao_id, cliente_id,
+coalesce(comentario,'sem comentario') AS "comentario tratato"
+FROM avaliacoes
+
+-- Aula 30 - Desafio 2: Simular correção de pedido com erro de sistema
+-- Exiba o pedido 7 com status "cancelado" e data de entrega realizada ajustada para NULL
+SELECT pedido_id, cliente_id, 'cancelado' AS status,
+NULLIF(data_entrega_realizada, data_entrega_realizada) AS ajuste_data
+FROM pedidos
+WHERE pedido_id = 7;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
